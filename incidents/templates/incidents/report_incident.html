@@ -10,6 +10,21 @@
             <div class="card-body">
                 <form method="post">
                     {% csrf_token %}
+                    <h5 class="mb-3">Reporter Information</h5>
+                    <div class="mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label">Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.gender.id_for_label }}" class="form-label">Gender</label>
+                        {{ form.gender }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.student_id.id_for_label }}" class="form-label">Student ID</label>
+                        {{ form.student_id }}
+                    </div>
+                    
+                    <h5 class="mb-3 mt-4">Incident Details</h5>
                     <div class="mb-3">
                         <label for="{{ form.incident_type.id_for_label }}" class="form-label">Incident Type</label>
                         {{ form.incident_type }}

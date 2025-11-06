@@ -11,6 +11,10 @@
                 <strong>Incident Details</strong>
             </div>
             <div class="card-body">
+                <p><strong>Reporter Name:</strong> {{ incident.name }}</p>
+                <p><strong>Gender:</strong> {{ incident.get_gender_display }}</p>
+                <p><strong>Student ID:</strong> {{ incident.student_id }}</p>
+                <hr>
                 <p><strong>Type:</strong> {{ incident.get_incident_type_display }}</p>
                 <p><strong>Location:</strong> {{ incident.location }}</p>
                 <p><strong>Date/Time:</strong> {{ incident.date_time|date:"M d, Y - h:i A" }}</p>

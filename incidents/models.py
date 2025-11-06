@@ -15,6 +15,16 @@ class Incident(models.Model):
         ('other', 'Other'),
     ]
     
+    GENDER_CHOICES = [
+        ('female', 'Female'),
+        ('male', 'Male'),
+        ('other', 'Other'),
+        ('prefer_not_to_say', 'Prefer not to say'),
+    ]
+    
+    name = models.CharField(max_length=200)
+    gender = models.CharField(max_length=20, choices=GENDER_CHOICES)
+    student_id = models.CharField(max_length=50)
     incident_type = models.CharField(max_length=50, choices=INCIDENT_TYPE_CHOICES)
     location = models.CharField(max_length=200)
     date_time = models.DateTimeField()

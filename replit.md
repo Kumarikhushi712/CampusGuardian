@@ -20,11 +20,19 @@ A Django web application for reporting and monitoring women's safety incidents i
 - Set up URL routing
 - Configured workflow to run Django server on port 5000
 - Added comprehensive README with setup instructions
+- Fixed CSRF verification error by adding CSRF_TRUSTED_ORIGINS
+- Added reporter information fields: name, gender, and student_id
+- Updated all templates to display reporter information
+- Database reset with fresh migrations
 
 ## Project Architecture
 
 ### Models (incidents/models.py)
-- **Incident Model**: Stores all incident reports with fields for type, location, date/time, description, status, and action_taken
+- **Incident Model**: Stores all incident reports with fields:
+  - Reporter info: name, gender, student_id
+  - Incident details: type, location, date/time, description
+  - Admin fields: status, action_taken
+  - Timestamps: created_at, updated_at
 
 ### Views (incidents/views.py)
 - `home`: Landing page

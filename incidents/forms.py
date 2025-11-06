@@ -4,8 +4,11 @@ from .models import Incident
 class IncidentForm(forms.ModelForm):
     class Meta:
         model = Incident
-        fields = ['incident_type', 'location', 'date_time', 'description']
+        fields = ['name', 'gender', 'student_id', 'incident_type', 'location', 'date_time', 'description']
         widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Your full name'}),
+            'gender': forms.Select(attrs={'class': 'form-control'}),
+            'student_id': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Your student ID number'}),
             'incident_type': forms.Select(attrs={'class': 'form-control'}),
             'location': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g., Library Building, 2nd Floor'}),
             'date_time': forms.DateTimeInput(attrs={'class': 'form-control', 'type': 'datetime-local'}),
