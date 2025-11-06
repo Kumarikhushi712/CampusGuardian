@@ -1,0 +1,33 @@
+{% extends 'incidents/base.html' %}
+
+{% block title %}Home - Women's Safety Monitor{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 text-center">
+        <h1 class="mb-4">Welcome to Women's Safety Monitor</h1>
+        <p class="lead">A community-based platform for reporting and monitoring safety incidents in our college</p>
+        
+        <div class="row mt-5">
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Report an Incident</h5>
+                        <p class="card-text">Help make our campus safer by reporting safety concerns</p>
+                        <a href="{% url 'report_incident' %}" class="btn btn-primary">Report Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">View Incidents</h5>
+                        <p class="card-text">See reported incidents and their current status</p>
+                        <a href="{% url 'view_incidents' %}" class="btn btn-info">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

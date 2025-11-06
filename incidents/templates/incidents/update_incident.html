@@ -1,0 +1,40 @@
+{% extends 'incidents/base.html' %}
+
+{% block title %}Update Incident{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4">Update Incident Status and Action</h2>
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Incident Details</strong>
+            </div>
+            <div class="card-body">
+                <p><strong>Type:</strong> {{ incident.get_incident_type_display }}</p>
+                <p><strong>Location:</strong> {{ incident.location }}</p>
+                <p><strong>Date/Time:</strong> {{ incident.date_time|date:"M d, Y - h:i A" }}</p>
+                <p><strong>Description:</strong> {{ incident.description }}</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.status.id_for_label }}" class="form-label">Status</label>
+                        {{ form.status }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.action_taken.id_for_label }}" class="form-label">Action Taken</label>
+                        {{ form.action_taken }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update</button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
