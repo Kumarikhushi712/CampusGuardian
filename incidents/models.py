@@ -35,7 +35,7 @@ class Incident(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     
     class Meta:
-        ordering = ['-created_at']
+        ordering = ['-created_at']  #show most recent incidents first
     
     def __str__(self):
-        return f"{self.get_incident_type_display()} at {self.location} - {self.status}"
+        return f"{self.get_incident_type_display()} at {self.location} - {self.status}" 

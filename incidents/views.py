@@ -9,10 +9,10 @@ def home(request):
     return render(request, 'incidents/home.html')
 
 def report_incident(request):
-    if request.method == 'POST':
+    if request.method == 'POST': #user submitted the form
         form = IncidentForm(request.POST)
         if form.is_valid():
-            form.save()
+            form.save() #create happens here of crud
             messages.success(request, 'Incident reported successfully!')
             return redirect('view_incidents')
     else:
@@ -20,7 +20,7 @@ def report_incident(request):
     return render(request, 'incidents/report_incident.html', {'form': form})
 
 def view_incidents(request):
-    incidents = Incident.objects.all()
+    incidents = Incident.objects.all() #fetch all incidents from the database and read all incidents from (CRUD)
     return render(request, 'incidents/view_incidents.html', {'incidents': incidents})
 
 def admin_login(request):
